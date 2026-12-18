@@ -69,7 +69,9 @@ footer{text-align:center;color:#777;font-size:11px;padding:18px}
 </main><footer>LIMAR · نسخة تطوير أولية · البيانات محفوظة على جهازك</footer>
 <script>
 const $=id=>document.getElementById(id);
-function mm(v){if(v===null||v===undefined||String(v).trim()==='')return NaN;let s=String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.');if(!/^\\d+(\\.\\d)?$/.test(s))return NaN;let [cm,dm='0']=s.split('.');return Number(cm)*10+Number(dm)}
+
+function mm(v){if(v===null||v===undefined||String(v).trim()==='')return NaN;let s=String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫،]/g,'.').replace(/,/g,'.');if(!/^\d+(\.\d)?$/.test(s))return NaN;let [cm,dm='0']=s.split('.');return Number(cm)*10+Number(dm)}
+  
 function fmt(n){if(!Number.isFinite(n))return '—';return Math.floor(n/10)+'.'+(Math.round(n)%10)}
 function val(id){return mm($(id).value)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
