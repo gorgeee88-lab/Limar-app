@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#090909"/>
+<circle cx="256" cy="256" r="205" fill="none" stroke="#D4AD55" stroke-width="15"/>
+<circle cx="256" cy="256" r="188" fill="none" stroke="#6F5424" stroke-width="2"/>
+<text x="256" y="278" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="2" fill="#E2C16E">LIMAR</text>
+</svg>
