@@ -85,9 +85,10 @@ function packMaxRects(items,W,L,K,allowRotate){
  for(const item of items){
   let best=null;
   for(let fi=0;fi<free.length;fi++){let f=free[fi];let opts=[{w:item.w,h:item.h,rot:false}];if(allowRotate&&item.w!==item.h)opts.push({w:item.h,h:item.w,rot:true});
-   for(const o of opts){let fw=o.w+K,fh=o.h+K;if(fw<=f.w&&fh<=f.h){let short=Math.min(f.w-fw,f.h-fh),long=Math.max(f.w-fw,f.h-fh),score=short*100000+long;if(!best||score<best.score)best={fi,x:f.x,y:f.y,w:o.w,h:o.h,fw,fh,rot:o.rot,score}}}
+   for(const o of opts){let fw=o.w+(f.x+o.w<W?K:0),fh=o.h+(f.y+o.h<L?K:0);if(o.w<=f.w&&o.h<=f.h&&fw<=f.w&&fh<=f.h){let short=Math.min(f.w-fw,f.h-fh),long=Math.max(f.w-fw,f.h-fh),score=short*100000+long;if(!best||score<best.score)best={fi,x:f.x,y:f.y,w:o.w,h:o.h,fw,fh,rot:o.rot,score}}}
   }
-  if(!best)return null;
+  // إذا لم تتسع القطعة التالية، نحتفظ بما وُزّع بالفعل على هذا اللوح
+  if(!best)break;
   let used={x:best.x,y:best.y,w:best.fw,h:best.fh};placed.push({...item,x:best.x,y:best.y,w:best.w,h:best.h,rot:best.rot});
   let next=[];
   for(const f of free){if(used.x>=f.x+f.w||used.x+used.w<=f.x||used.y>=f.y+f.h||used.y+used.h<=f.y){next.push(f);continue}
@@ -96,23 +97,49 @@ function packMaxRects(items,W,L,K,allowRotate){
    if(used.y>f.y)next.push({x:f.x,y:f.y,w:f.w,h:used.y-f.y});
    if(used.y+used.h<f.y+f.h)next.push({x:f.x,y:used.y+used.h,w:f.w,h:f.y+f.h-(used.y+used.h)});
   }
-  free=next.filter((r,i)=>r.w>0&&r.h>0&&!next.some((s,j)=>i!==j&&s.x<=r.x&&s.y<=r.y&&s.x+s.w>=r.x+r.w&&s.y+s.h>=r.y+r.h));
+  // احذف المستطيلات الحرة المحتواة فقط، مع الاحتفاظ بنسخة واحدة عند التطابق.
+  free=next.filter((r,i)=>r.w>0&&r.h>0&&!next.some((s,j)=>i!==j&&s.x<=r.x&&s.y<=r.y&&s.x+s.w>=r.x+r.w&&s.y+s.h>=r.y+r.h&&(s.x!==r.x||s.y!==r.y||s.w!==r.w||s.h!==r.h||j<i)));
  }
- return placed;
+ return placed.length?placed:null;
 }
 function drawSheet(placements,W,L,index){let scale=Math.min(900/W,480/L),sw=W*scale,sh=L*scale;let colors=['#806332','#9b8050','#62533a','#a58a55','#746044'];let shapes=placements.map((p,i)=>{let x=p.x*scale,y=p.y*scale,w=p.w*scale,h=p.h*scale;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${colors[i%colors.length]}" stroke="#f0d48b" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2}" fill="#fff" font-size="12" text-anchor="middle" dominant-baseline="middle">${fmt(p.w)} × ${fmt(p.h)}</text>`}).join('');return `<div class="sheet"><h3>اللوح رقم ${index+1} — ${placements.length} قطعة</h3><svg viewBox="0 0 ${sw+4} ${sh+4}" role="img"><rect x="2" y="2" width="${sw}" height="${sh}" fill="none" stroke="#d5ad55" stroke-width="3"/>${shapes}</svg><small>الأبعاد بالسنتيمتر. الرسم تخطيطي وقد لا يظهر التفاصيل الدقيقة للشفرة.</small><table><tr><th>القطعة</th><th>العرض</th><th>الطول</th><th>التدوير</th></tr>${placements.map(p=>`<tr><td>${esc(p.name)}</td><td>${fmt(p.w)}</td><td>${fmt(p.h)}</td><td>${p.rot?'نعم':'لا'}</td></tr>`).join('')}</table></div>`}
 $('calcMdf').onclick=()=>{
  let W=val('mw'),L=val('ml'),K=val('mk');if(!(W>0&&L>0&&K>=0)){ $('mdfResult').innerHTML='<div class="status warning">أدخل عرض وطول اللوح وعرض الشفرة بشكل صحيح.</div>';return}
  let items=collectParts('#parts');if(!items.length){$('mdfResult').innerHTML='<div class="status warning">أدخل أبعاد القطع وكمياتها.</div>';return}
- if(items.some(p=>p.w>W||p.h>L)&&items.some(p=>p.w>W&&p.h>L)){/* validation continues for possible rotation */}
- let allow=$('grain').value==='free';items.sort((a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h);
- let sheets=[],remaining=items.slice();
- while(remaining.length){let packed=packMaxRects(remaining,W,L,K,allow);if(!packed||!packed.length){let first=remaining[0];$('mdfResult').innerHTML=`<div class="status warning">تعذر وضع القطعة ${esc(first.name)} (${fmt(first.w)} × ${fmt(first.h)}) ضمن مقاس اللوح واتجاه العروق المحدد. راجع المقاس أو اتجاه العروق.</div>`;return}
-  sheets.push(packed);let ids=new Set(packed.map(p=>p.serial));remaining=remaining.filter(p=>!ids.has(p.serial));
-  if(sheets.length>500){$('mdfResult').innerHTML='<div class="status warning">الكمية كبيرة جداً للحساب في جلسة واحدة.</div>';return}
+ let allow=$('grain').value==='free';
+ let fits=p=>(p.w<=W&&p.h<=L)||(allow&&p.h<=W&&p.w<=L);
+ let impossible=items.find(p=>!fits(p));
+ if(impossible){$('mdfResult').innerHTML=`<div class="status warning">القطعة ${esc(impossible.name)} (${fmt(impossible.w)} × ${fmt(impossible.h)}) يتجاوز أحد أبعادها أبعاد اللوح وفق اتجاه العروق المحدد.</div>`;return}
+ // نجرب ترتيبات مختلفة للقطع، ثم نعتمد الأقل في عدد الألواح والأفضل في استغلال المساحة.
+ let sorters=[
+  (a,b)=>b.w*b.h-a.w*a.h,
+  (a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h,
+  (a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h)||b.w*b.h-a.w*a.h,
+  (a,b)=>(b.w+b.h)-(a.w+a.h)||b.w*b.h-a.w*a.h,
+  (a,b)=>b.h-a.h||b.w-a.w,
+  (a,b)=>b.w-a.w||b.h-a.h
+ ];
+ let bestPlan=null;
+ for(const sorter of sorters){
+  let remaining=items.slice().sort(sorter),sheets=[],guard=0,failed=false;
+  while(remaining.length&&guard++<501){
+   let packed=packMaxRects(remaining,W,L,K,allow);
+   if(!packed){failed=true;break}
+   sheets.push(packed);
+   let ids=new Set(packed.map(p=>p.serial));
+   remaining=remaining.filter(p=>!ids.has(p.serial));
+  }
+  if(failed||remaining.length)continue;
+  let used=items.reduce((s,p)=>s+p.w*p.h,0),total=sheets.length*W*L,waste=(total-used)/total*100;
+  let candidate={sheets,waste};
+  if(!bestPlan||candidate.sheets.length<bestPlan.sheets.length||(candidate.sheets.length===bestPlan.sheets.length&&candidate.waste<bestPlan.waste))bestPlan=candidate;
  }
- let used=items.reduce((s,p)=>s+p.w*p.h,0),total=sheets.length*W*L,waste=(total-used)/total*100;
- $('mdfResult').innerHTML=`<div class="grid"><div class="metric">عدد الألواح<b>${sheets.length}</b></div><div class="metric">الهدر المساحي النظري<b>${waste.toFixed(1)}%</b></div><div class="metric">عدد القطع<b>${items.length}</b></div></div><div class="status warning">خطة توزيع محسّنة حسابياً وليست ضماناً لأفضل تعشيق ممكن. افحص الرسومات واتجاه العروق وسماحية الماكينة قبل القص.</div>`;
+ if(!bestPlan){$('mdfResult').innerHTML='<div class="status warning">تعذر إيجاد توزيع صالح بهذه الأبعاد. راجع المقاسات واتجاه العروق.</div>';return}
+ let {sheets,waste}=bestPlan;
+ let wasteNote=waste<=10
+  ?'<div class="status">تم العثور على توزيع بهدر لا يتجاوز 10% حسب الحساب المساحي النظري.</div>'
+  :'<div class="status warning">الهدر النظري يتجاوز 10%. جُرّبت عدة ترتيبات، لكن لم يُعثر على توزيع ضمن الحد المطلوب بهذه المقاسات. راجع إمكانية تغيير اتجاه العروق أو مقاسات القطع.</div>';
+ $('mdfResult').innerHTML=`<div class="grid"><div class="metric">عدد الألواح<b>${sheets.length}</b></div><div class="metric">الهدر المساحي النظري<b>${waste.toFixed(1)}%</b></div><div class="metric">عدد القطع<b>${items.length}</b></div></div>${wasteNote}<div class="status warning">خطة توزيع محسّنة بتجربة عدة ترتيبات، وليست ضماناً لأفضل تعشيق ممكن. افحص الرسومات واتجاه العروق وسماحية الماكينة قبل التنفيذ.</div>`;
  $('mdfDrawings').innerHTML=sheets.map((s,i)=>drawSheet(s,W,L,i)).join('');
 };
 $('calcPanels').onclick=()=>{
