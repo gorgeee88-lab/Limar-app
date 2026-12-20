@@ -5,12 +5,11 @@
 <meta name="theme-color" content="#090909"><link rel="manifest" href="manifest.webmanifest">
 <title>LIMAR | إدارة القص والإكساء</title>
 <style>
-:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--gold:#d5ad55;--gold2:#f0d48b;--muted:#aaa;--line:#39332a;--ok:#7fc79b;--warn:#e5b66b}
+:root{--bg:#090909;--panel:#151515;--gold:#d5ad55;--gold2:#f0d48b;--muted:#aaa;--line:#39332a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f0e7;font-family:Tahoma,Arial,sans-serif;line-height:1.55}
 header{padding:22px 16px 14px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#17130b,#090909)}
-.logo{width:72px;height:72px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:auto;color:var(--gold);font-size:21px;font-weight:bold;letter-spacing:1px}
-h1{color:var(--gold2);margin:8px 0 0;font-size:25px}header p{margin:2px;color:var(--muted);font-size:12px}
-header .phone{display:inline-block;margin-top:7px;color:var(--gold2);font-size:14px;font-weight:bold;direction:ltr;unicode-bidi:isolate}
+.logo{width:72px;height:72px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:auto;color:var(--gold);font-size:21px;font-weight:bold}
+h1{color:var(--gold2);margin:8px 0 0;font-size:25px}header p{margin:2px;color:var(--muted);font-size:12px}.phone{display:inline-block;margin-top:7px;color:var(--gold2);font-weight:bold;direction:ltr}
 nav{display:flex;gap:7px;overflow:auto;padding:12px;max-width:1100px;margin:auto}
 nav button,.btn{border:1px solid var(--line);background:#201c15;color:#f5e6c1;border-radius:10px;padding:10px 13px;font-weight:bold;cursor:pointer}
 nav button.active,.btn.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}
@@ -18,76 +17,125 @@ main{max-width:1100px;margin:auto;padding:8px 14px 40px}.tab{display:none}.tab.a
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}
 h2{font-size:19px;color:var(--gold2);margin:0 0 10px}h3{font-size:15px;color:var(--gold);margin:12px 0 7px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-label{display:block;color:#ddd;font-size:13px}input,select,textarea{width:100%;margin-top:4px;padding:10px;border-radius:8px;border:1px solid #494238;background:#0d0d0d;color:white;font:inherit;min-width:0}
+label{display:block;color:#ddd;font-size:13px}input,select{width:100%;margin-top:4px;padding:10px;border-radius:8px;border:1px solid #494238;background:#0d0d0d;color:white;font:inherit;min-width:0}
 small,.hint{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th,td{border-bottom:1px solid #39332a;padding:8px;text-align:right}th{color:var(--gold2)}
 .metric{background:#211c13;border:1px solid #4b3b20;border-radius:10px;padding:10px}.metric b{display:block;color:var(--gold2);font-size:20px}
 .status{padding:10px;border-radius:9px;background:#102018;color:#b9e8c9;margin-top:10px}.warning{background:#2b2113;color:#f3d19a}
-canvas{width:100%;background:#101010;border:1px solid #51452f;border-radius:9px;margin-top:10px;touch-action:pan-y}
 .partrow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:6px;align-items:end;margin:8px 0}.partrow input{padding:8px}
+.sheet{border:1px solid #51452f;border-radius:10px;padding:10px;margin:12px 0;background:#101010}
+.sheet svg{display:block;width:100%;max-height:520px;background:#101010}
+.rodcard{border:1px solid #51452f;border-radius:10px;padding:12px;margin:10px 0;background:#101010}
 footer{text-align:center;color:#777;font-size:11px;padding:18px}
-@media(max-width:520px){.partrow{grid-template-columns:1fr 1fr}.partrow button{grid-column:span 2}nav button{white-space:nowrap}}
+@media(max-width:600px){.partrow{grid-template-columns:1fr 1fr}.partrow button{grid-column:span 2}nav button{white-space:nowrap}}
 </style></head>
 <body>
 <header><div class="logo">LIMAR</div><h1>LIMAR</h1><p>مجموعة LIMAR للإكساء الداخلي</p><div class="phone">0988556694</div></header>
-<nav>
-<button class="active" data-tab="mdf">قص MDF</button><button data-tab="panels">الجبس والبلاستيك</button><button data-tab="alum">الألمنيوم</button><button data-tab="projects">المشاريع والتقارير</button>
-</nav>
+<nav><button class="active" data-tab="mdf">قص MDF</button><button data-tab="panels">الجبس والبلاستيك</button><button data-tab="alum">الألمنيوم</button><button data-tab="projects">المشاريع والتقارير</button></nav>
 <main>
 <section id="mdf" class="tab active">
-<div class="card"><h2>إعدادات لوح MDF</h2><p class="hint">اكتب المقاس بالسنتيمتر ثم نقطة ثم رقم المليمتر. مثال: ٧٦.٤ = ٧٦ سم و٤ مم. اترك المقاسات فارغة حتى تدخلها بنفسك.</p>
+<div class="card"><h2>إعدادات لوح MDF</h2><p class="hint">أدخل القياسات بالسنتيمتر ثم نقطة ثم رقم المليمتر؛ مثال 122.0 = 122 سم، و1.8 = 18 ملم.</p>
 <div class="grid">
-<label>عرض اللوح (سم.مم)<input id="mw" inputmode="decimal" placeholder="مثال 122.0"></label>
-<label>طول اللوح (سم.مم)<input id="ml" inputmode="decimal" placeholder="مثال 244.0"></label>
-<label>سماكة اللوح (سم.مم)<input id="mt" inputmode="decimal" placeholder="مثال 1.8"></label>
-<label>عرض شفرة المنشار (سم.مم)<input id="mk" inputmode="decimal" placeholder="مثال 0.3"></label>
-<label>اتجاه العروق<select id="grain"><option value="free">غير مقيّد</option><option value="length">مع طول اللوح</option><option value="width">مع عرض اللوح</option></select></label>
+<label>عرض اللوح<input id="mw" inputmode="decimal" placeholder="122.0"></label>
+<label>طول اللوح<input id="ml" inputmode="decimal" placeholder="244.0"></label>
+<label>سماكة اللوح<input id="mt" inputmode="decimal" placeholder="1.8"></label>
+<label>عرض شفرة المنشار<input id="mk" inputmode="decimal" value="0.3"></label>
+<label>اتجاه العروق<select id="grain"><option value="free">غير مقيّد (يسمح بالتدوير)</option><option value="length">مع طول اللوح (يمنع تدوير القطعة)</option><option value="width">مع عرض اللوح (يمنع تدوير القطعة)</option></select></label>
 </div></div>
-<div class="card"><h2>القطع المطلوبة</h2><div id="parts"></div><div class="actions"><button class="btn" id="addPart">＋ إضافة قطعة</button><button class="btn primary" id="calcMdf">احسب توزيع القص</button></div><div id="mdfResult"></div><canvas id="mdfCanvas" height="340"></canvas></div>
+<div class="card"><h2>القطع المطلوبة</h2><div id="parts"></div><div class="actions"><button class="btn" id="addPart">＋ إضافة قطعة</button><button class="btn primary" id="calcMdf">احسب توزيع القص وارسم الألواح</button></div><div id="mdfResult"></div><div id="mdfDrawings"></div></div>
 </section>
 <section id="panels" class="tab">
-<div class="card"><h2>حساب ألواح الجبس أو البلاستيك</h2><p class="hint">الحساب الأولي يعتمد على مساحة السطح. أدخل المقاسات الفعلية يدوياً. للأشكال المائلة، أدخل متوسط الارتفاعين أو قسّم السطح إلى أجزاء مستقلة.</p>
+<div class="card"><h2>حساب ألواح الجبس أو البلاستيك للأسطح والجدران</h2>
+<p class="hint">استخدم النموذج نفسه للسطح أو الجدار. أدخل الأضلاع الأربعة. المساحة الناتجة تقديرية باستخدام متوسط كل ضلعين متقابلين، لأن أطوال الأضلاع وحدها لا تحدد مساحة شكل رباعي غير منتظم بدقة.</p>
 <div class="grid">
 <label>نوع اللوح<select id="ptype"><option>جبس</option><option>بلاستيك</option></select></label>
-<label>عرض اللوح (سم.مم)<input id="pw" placeholder="مثال 120.0" inputmode="decimal"></label>
-<label>طول اللوح (سم.مم)<input id="pl" placeholder="مثال 240.0" inputmode="decimal"></label>
-<label>عرض السطح (سم.مم)<input id="sw" placeholder="أدخل العرض" inputmode="decimal"></label>
-<label>ارتفاع الطرف الأيسر (سم.مم)<input id="sh1" placeholder="أدخل الارتفاع" inputmode="decimal"></label>
-<label>ارتفاع الطرف الأيمن (سم.مم)<input id="sh2" placeholder="اختياري للسطح المائل" inputmode="decimal"></label>
-<label>عدد الأسطح<input id="scount" type="number" min="1" value="1"></label>
+<label>عرض اللوح<input id="pw" inputmode="decimal" placeholder="120.0"></label>
+<label>طول اللوح<input id="pl" inputmode="decimal" placeholder="240.0"></label>
+<label>الضلع الأمامي<input id="front" inputmode="decimal" placeholder="مثال 300.0"></label>
+<label>الضلع الخلفي<input id="back" inputmode="decimal" placeholder="مثال 290.0"></label>
+<label>الضلع الأيمن<input id="right" inputmode="decimal" placeholder="مثال 250.0"></label>
+<label>الضلع الأيسر<input id="left" inputmode="decimal" placeholder="مثال 255.0"></label>
+<label>عدد الأسطح/الجدران المتشابهة<input id="scount" type="number" min="1" value="1"></label>
 <label>هدر احتياطي %<input id="pwaste" type="number" min="0" max="50" value="10"></label>
-</div><div class="actions"><button class="btn primary" id="calcPanels">احسب عدد الألواح</button></div><div id="panelResult"></div></div>
+</div><div class="actions"><button class="btn primary" id="calcPanels">احسب عدد الألواح التقديري</button></div><div id="panelResult"></div></div>
 </section>
 <section id="alum" class="tab">
-<div class="card"><h2>حساب قص قضبان الألمنيوم</h2><div class="grid">
-<label>طول القضيب الخام (سم.مم)<input id="rod" placeholder="مثال 600.0" inputmode="decimal"></label>
-<label>عرض شفرة القص (سم.مم)<input id="ak" placeholder="مثال 0.2" inputmode="decimal"></label>
-<label>خصم/زيادة التصنيع لكل قطعة (سم.مم)<input id="aded" placeholder="مثال 0.0" inputmode="decimal"></label>
-</div><h3>القطع المطلوبة</h3><div id="alParts"></div><div class="actions"><button class="btn" id="addAl">＋ إضافة قطعة</button><button class="btn primary" id="calcAl">احسب القضبان</button></div><div id="alResult"></div></div>
+<div class="card"><h2>حساب قص قضبان الألمنيوم</h2><p class="hint">لا توجد خانة لشفرة القص هنا. قيمة الهدر اختيارية وتُحسب كفراغ في بداية كل قضيب وبين القطع؛ إذا تركتها فارغة فستُحسب صفراً. أدخلها حسب نوع المقطع.</p>
+<div class="grid">
+<label>طول القضيب الخام<input id="rod" inputmode="decimal" placeholder="600.0"></label>
+<label>الهدر عند البداية وبين القطع (اختياري)<input id="awaste" inputmode="decimal" placeholder="مثال 2.0 أو اتركه فارغاً"></label>
+<label>زيادة/خصم التصنيع لكل قطعة (اختياري)<input id="aded" inputmode="decimal" value="0.0"></label>
+</div><h3>القطع المطلوبة</h3><div id="alParts"></div><div class="actions"><button class="btn" id="addAl">＋ إضافة قطعة</button><button class="btn primary" id="calcAl">احسب توزيع القضبان</button></div><div id="alResult"></div></div>
 </section>
 <section id="projects" class="tab"><div class="card"><h2>المشاريع والحفظ</h2><p class="hint">يحفظ هذا الإصدار البيانات محلياً في المتصفح على الجهاز نفسه.</p><label>اسم المشروع<input id="projectName" placeholder="مثال: مطبخ العميل"></label><div class="actions"><button class="btn primary" id="saveProject">حفظ المشروع</button><button class="btn" id="exportData">تصدير نسخة JSON</button><button class="btn" onclick="window.print()">طباعة التقرير</button></div><div id="projectList"></div></div>
-<div class="card"><h2>تنبيه الدقة</h2><p class="hint">نتائج توزيع MDF والألمنيوم تخطيط حسابي أولي وليست اعتماداً تنفيذياً نهائياً. تحقّق من اتجاه العروق، سماحات الماكينة، خصومات التجميع، واستقامة الخامات قبل القص. حساب الجبس/البلاستيك تقديري بالمساحة ولا ينشئ مخطط تعشيق تفصيلياً بعد.</p></div></section>
-</main><footer>LIMAR · نسخة تطوير أولية · البيانات محفوظة على جهازك</footer>
+<div class="card"><h2>ملاحظة الدقة</h2><p class="hint">التوزيع الحسابي يساعد في إعداد خطة أولية، لكنه ليس بديلاً عن مراجعة فني القص وقياسات الماكينة والخامة قبل التنفيذ. تقدير الجبس والبلاستيك يعتمد على المساحة التقريبية ولا يمثل مخطط تعشيق فعلياً.</p></div></section>
+</main><footer>LIMAR · نسخة تطوير · البيانات محفوظة على جهازك</footer>
 <script>
 const $=id=>document.getElementById(id);
 function mm(v){if(v===null||v===undefined||String(v).trim()==='')return NaN;let s=String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫،]/g,'.').replace(/,/g,'.');if(!/^\d+(\.\d)?$/.test(s))return NaN;let [cm,dm='0']=s.split('.');return Number(cm)*10+Number(dm)}
-function fmt(n){if(!Number.isFinite(n))return '—';return Math.floor(n/10)+'.'+(Math.round(n)%10)}
+function fmt(n){if(!Number.isFinite(n))return '—';return (Math.round(n)/10).toFixed(1)}
 function val(id){return mm($(id).value)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function row(container,al=false){let d=document.createElement('div');d.className='partrow';d.innerHTML=`<label> ${al?'طول القطعة':'العرض'}<input class="a" inputmode="decimal" placeholder="سم.مم"></label><label>${al?'—':'الطول'}<input class="b" inputmode="decimal" placeholder="سم.مم" ${al?'disabled':''}></label><label>الكمية<input class="q" type="number" min="1" value="1"></label><label>اسم/ملاحظة<input class="n" placeholder="اختياري"></label><button class="btn">حذف</button>`;d.querySelector('button').onclick=()=>d.remove();$(container).append(d)}
+function row(container,al=false){let d=document.createElement('div');d.className='partrow';d.innerHTML=`<label>${al?'طول القطعة':'العرض'}<input class="a" inputmode="decimal" placeholder="سم.مم"></label><label>${al?'—':'الطول'}<input class="b" inputmode="decimal" placeholder="سم.مم" ${al?'disabled':''}></label><label>الكمية<input class="q" type="number" min="1" value="1"></label><label>اسم/ملاحظة<input class="n" placeholder="اختياري"></label><button class="btn">حذف</button>`;d.querySelector('button').onclick=()=>d.remove();$(container).append(d)}
 row('parts');row('alParts',true);$('addPart').onclick=()=>row('parts');$('addAl').onclick=()=>row('alParts',true);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
-function draw(layout,W,L){let c=$('mdfCanvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);if(!W||!L)return;let scale=Math.min((c.width-35)/W,(c.height-35)/L);ctx.strokeStyle='#d5ad55';ctx.lineWidth=2;ctx.strokeRect(15,15,W*scale,L*scale);layout.forEach((p,i)=>{ctx.fillStyle=['#7b6030','#8c7449','#5c503a','#a0834d'][i%4];ctx.fillRect(15+p.x*scale,15+p.y*scale,p.w*scale,p.h*scale);ctx.strokeStyle='#ead39a';ctx.strokeRect(15+p.x*scale,15+p.y*scale,p.w*scale,p.h*scale);ctx.fillStyle='#fff';ctx.font='11px Arial';ctx.fillText(fmt(p.w)+'×'+fmt(p.h),18+p.x*scale,28+p.y*scale)})}
-$('calcMdf').onclick=()=>{let W=val('mw'),L=val('ml'),K=val('mk');if(!(W>0&&L>0&&K>=0)){ $('mdfResult').innerHTML='<div class="status warning">أدخل عرض وطول اللوح وعرض الشفرة بشكل صحيح.</div>';return}
-let items=[];document.querySelectorAll('#parts .partrow').forEach(r=>{let w=mm(r.querySelector('.a').value),h=mm(r.querySelector('.b').value),q=+r.querySelector('.q').value;if(w>0&&h>0&&q>0)for(let i=0;i<Math.min(q,500);i++)items.push({w,h,name:r.querySelector('.n').value})});
-if(!items.length){$('mdfResult').innerHTML='<div class="status warning">أضف قطعة واحدة على الأقل.</div>';return}
-items.sort((a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h));let sheets=[],placed=[];for(let it of items){let best=null;for(let si=0;si<sheets.length;si++){let sh=sheets[si];for(let y=0;y<=L-it.h;y+=5){for(let x=0;x<=W-it.w;x+=5){if(sh.some(p=>x<p.x+p.w+K&&x+it.w+K>p.x&&y<p.y+p.h+K&&y+it.h+K>p.y))continue;best={si,x,y,w:it.w,h:it.h};break}if(best)break}if(best)break}
-if(!best){let sh={};sheets.push(sh);best={si:sheets.length-1,x:0,y:0,w:it.w,h:it.h};}
-let sh=sheets[best.si];if(!Array.isArray(sh))sheets[best.si]=sh=[];sh.push(best);placed.push(best)}
-let used=items.reduce((s,p)=>s+p.w*p.h,0),total=sheets.length*W*L,waste=(total-used)/total*100;$('mdfResult').innerHTML=`<div class="grid"><div class="metric">عدد الألواح<b>${sheets.length}</b></div><div class="metric">الهدر النظري<b>${waste.toFixed(1)}%</b></div><div class="metric">مساحة القطع<b>${(used/100).toFixed(0)} سم²</b></div></div><div class="status warning">توزيع تقريبي أولي؛ لا يضمن أفضل تعشيق أو تحقيق هدر أقل من ٥٪. افحص الرسم قبل اعتماد القص.</div>`;draw(placed,W,L)};
-$('calcPanels').onclick=()=>{let w=val('pw'),l=val('pl'),sw=val('sw'),h1=val('sh1'),h2=val('sh2');if(!(w>0&&l>0&&sw>0&&h1>0)){ $('panelResult').innerHTML='<div class="status warning">أدخل مقاسات اللوح والسطح.</div>';return}let h2v=h2>0?h2:h1,area=sw*(h1+h2v)/2*(Math.max(1,+$('scount').value||1)),sheet=w*l,n=Math.ceil(area/sheet*(1+(+$('pwaste').value||0)/100));$('panelResult').innerHTML=`<div class="grid"><div class="metric">المساحة الإجمالية<b>${(area/100).toFixed(0)} سم²</b></div><div class="metric">عدد الألواح التقديري<b>${n}</b></div></div><div class="status warning">تقدير بالمساحة لسطح شبه منحرف؛ لا يشمل فتحات الأبواب والنوافذ أو تعشيق القص.</div>`};
-$('calcAl').onclick=()=>{let rod=val('rod'),k=val('ak'),ded=val('aded');if(!(rod>0&&k>=0&&ded>=0)){ $('alResult').innerHTML='<div class="status warning">أدخل طول القضيب والشفرة والخصم بشكل صحيح.</div>';return}let arr=[];document.querySelectorAll('#alParts .partrow').forEach(r=>{let len=mm(r.querySelector('.a').value)+ded,q=+r.querySelector('.q').value;if(len>0&&q>0)for(let i=0;i<Math.min(q,1000);i++)arr.push(len)});arr.sort((a,b)=>b-a);let bins=[];for(let x of arr){let b=bins.find(z=>z.left>=x+k);if(!b){b={left:rod,items:[]};bins.push(b)}b.items.push(x);b.left-=x+k}let rows=bins.map((b,i)=>`<tr><td>${i+1}</td><td>${b.items.map(fmt).join(' ، ')}</td><td>${fmt(Math.max(0,b.left+k))}</td></tr>`).join('');$('alResult').innerHTML=`<div class="metric">عدد القضبان المطلوبة<b>${bins.length}</b></div><table><tr><th>القضيب</th><th>القطع</th><th>الباقي التقريبي</th></tr>${rows}</table><div class="status warning">ترتيب أطوال تقريبي. راجع خصومات الزوايا والتجميع ومناطق التثبيت قبل التصنيع.</div>`};
-function snapshot(){return {name:$('projectName').value,date:new Date().toISOString(),mdf:{w:$('mw').value,l:$('ml').value,t:$('mt').value,k:$('mk').value,grain:$('grain').value,parts:[...document.querySelectorAll('#parts .partrow')].map(r=>[r.querySelector('.a').value,r.querySelector('.b').value,r.querySelector('.q').value,r.querySelector('.n').value])},panels:['ptype','pw','pl','sw','sh1','sh2','scount','pwaste'].map(id=>$(id).value),alum:{rod:$('rod').value,k:$('ak').value,ded:$('aded').value,parts:[...document.querySelectorAll('#alParts .partrow')].map(r=>[r.querySelector('.a').value,r.querySelector('.q').value,r.querySelector('.n').value])}}}
+function collectParts(selector){let out=[];document.querySelectorAll(selector+' .partrow').forEach(r=>{let a=mm(r.querySelector('.a').value),b=mm(r.querySelector('.b').value),q=Math.floor(+r.querySelector('.q').value),name=r.querySelector('.n').value||'';if(a>0&&q>0&&(!selector.includes('parts')||selector==='#alParts'||b>0))for(let i=0;i<Math.min(q,1000);i++)out.push({w:a,h:b,name:name||'قطعة',serial:out.length+1})});return out}
+function packMaxRects(items,W,L,K,allowRotate){
+ let free=[{x:0,y:0,w:W,h:L}],placed=[];
+ for(const item of items){
+  let best=null;
+  for(let fi=0;fi<free.length;fi++){let f=free[fi];let opts=[{w:item.w,h:item.h,rot:false}];if(allowRotate&&item.w!==item.h)opts.push({w:item.h,h:item.w,rot:true});
+   for(const o of opts){let fw=o.w+K,fh=o.h+K;if(fw<=f.w&&fh<=f.h){let short=Math.min(f.w-fw,f.h-fh),long=Math.max(f.w-fw,f.h-fh),score=short*100000+long;if(!best||score<best.score)best={fi,x:f.x,y:f.y,w:o.w,h:o.h,fw,fh,rot:o.rot,score}}}
+  }
+  if(!best)return null;
+  let used={x:best.x,y:best.y,w:best.fw,h:best.fh};placed.push({...item,x:best.x,y:best.y,w:best.w,h:best.h,rot:best.rot});
+  let next=[];
+  for(const f of free){if(used.x>=f.x+f.w||used.x+used.w<=f.x||used.y>=f.y+f.h||used.y+used.h<=f.y){next.push(f);continue}
+   if(used.x>f.x)next.push({x:f.x,y:f.y,w:used.x-f.x,h:f.h});
+   if(used.x+used.w<f.x+f.w)next.push({x:used.x+used.w,y:f.y,w:f.x+f.w-(used.x+used.w),h:f.h});
+   if(used.y>f.y)next.push({x:f.x,y:f.y,w:f.w,h:used.y-f.y});
+   if(used.y+used.h<f.y+f.h)next.push({x:f.x,y:used.y+used.h,w:f.w,h:f.y+f.h-(used.y+used.h)});
+  }
+  free=next.filter((r,i)=>r.w>0&&r.h>0&&!next.some((s,j)=>i!==j&&s.x<=r.x&&s.y<=r.y&&s.x+s.w>=r.x+r.w&&s.y+s.h>=r.y+r.h));
+ }
+ return placed;
+}
+function drawSheet(placements,W,L,index){let scale=Math.min(900/W,480/L),sw=W*scale,sh=L*scale;let colors=['#806332','#9b8050','#62533a','#a58a55','#746044'];let shapes=placements.map((p,i)=>{let x=p.x*scale,y=p.y*scale,w=p.w*scale,h=p.h*scale;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${colors[i%colors.length]}" stroke="#f0d48b" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2}" fill="#fff" font-size="12" text-anchor="middle" dominant-baseline="middle">${fmt(p.w)} × ${fmt(p.h)}</text>`}).join('');return `<div class="sheet"><h3>اللوح رقم ${index+1} — ${placements.length} قطعة</h3><svg viewBox="0 0 ${sw+4} ${sh+4}" role="img"><rect x="2" y="2" width="${sw}" height="${sh}" fill="none" stroke="#d5ad55" stroke-width="3"/>${shapes}</svg><small>الأبعاد بالسنتيمتر. الرسم تخطيطي وقد لا يظهر التفاصيل الدقيقة للشفرة.</small><table><tr><th>القطعة</th><th>العرض</th><th>الطول</th><th>التدوير</th></tr>${placements.map(p=>`<tr><td>${esc(p.name)}</td><td>${fmt(p.w)}</td><td>${fmt(p.h)}</td><td>${p.rot?'نعم':'لا'}</td></tr>`).join('')}</table></div>`}
+$('calcMdf').onclick=()=>{
+ let W=val('mw'),L=val('ml'),K=val('mk');if(!(W>0&&L>0&&K>=0)){ $('mdfResult').innerHTML='<div class="status warning">أدخل عرض وطول اللوح وعرض الشفرة بشكل صحيح.</div>';return}
+ let items=collectParts('#parts');if(!items.length){$('mdfResult').innerHTML='<div class="status warning">أدخل أبعاد القطع وكمياتها.</div>';return}
+ if(items.some(p=>p.w>W||p.h>L)&&items.some(p=>p.w>W&&p.h>L)){/* validation continues for possible rotation */}
+ let allow=$('grain').value==='free';items.sort((a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h);
+ let sheets=[],remaining=items.slice();
+ while(remaining.length){let packed=packMaxRects(remaining,W,L,K,allow);if(!packed||!packed.length){let first=remaining[0];$('mdfResult').innerHTML=`<div class="status warning">تعذر وضع القطعة ${esc(first.name)} (${fmt(first.w)} × ${fmt(first.h)}) ضمن مقاس اللوح واتجاه العروق المحدد. راجع المقاس أو اتجاه العروق.</div>`;return}
+  sheets.push(packed);let ids=new Set(packed.map(p=>p.serial));remaining=remaining.filter(p=>!ids.has(p.serial));
+  if(sheets.length>500){$('mdfResult').innerHTML='<div class="status warning">الكمية كبيرة جداً للحساب في جلسة واحدة.</div>';return}
+ }
+ let used=items.reduce((s,p)=>s+p.w*p.h,0),total=sheets.length*W*L,waste=(total-used)/total*100;
+ $('mdfResult').innerHTML=`<div class="grid"><div class="metric">عدد الألواح<b>${sheets.length}</b></div><div class="metric">الهدر المساحي النظري<b>${waste.toFixed(1)}%</b></div><div class="metric">عدد القطع<b>${items.length}</b></div></div><div class="status warning">خطة توزيع محسّنة حسابياً وليست ضماناً لأفضل تعشيق ممكن. افحص الرسومات واتجاه العروق وسماحية الماكينة قبل القص.</div>`;
+ $('mdfDrawings').innerHTML=sheets.map((s,i)=>drawSheet(s,W,L,i)).join('');
+};
+$('calcPanels').onclick=()=>{
+ let w=val('pw'),l=val('pl'),f=val('front'),b=val('back'),r=val('right'),le=val('left'),count=Math.max(1,Math.floor(+$('scount').value||1)),waste=Math.max(0,+$('pwaste').value||0);
+ if(!(w>0&&l>0&&f>0&&b>0&&r>0&&le>0)){ $('panelResult').innerHTML='<div class="status warning">أدخل أبعاد اللوح والأضلاع الأربعة جميعها.</div>';return}
+ let avgLong=(f+b)/2,avgWide=(r+le)/2,areaOne=avgLong*avgWide,totalArea=areaOne*count,sheetArea=w*l,n=Math.ceil(totalArea/sheetArea*(1+waste/100));
+ $('panelResult').innerHTML=`<div class="grid"><div class="metric">متوسط الطول<b>${fmt(avgLong)} سم</b></div><div class="metric">متوسط العرض<b>${fmt(avgWide)} سم</b></div><div class="metric">المساحة الإجمالية التقريبية<b>${(totalArea/100).toFixed(1)} م²</b></div><div class="metric">عدد الألواح التقديري<b>${n}</b></div></div><div class="status warning">الحساب تقديري بالمساحة: متوسط الأمام والخلف × متوسط اليمين واليسار. لا يحدد الشكل الرباعي غير المنتظم بدقة، ولا يحسب فتحات أو تعشيق قص.</div>`;
+};
+$('calcAl').onclick=()=>{
+ let rod=val('rod'),gap=val('awaste');if(!Number.isFinite(gap))gap=0;let ded=val('aded');if(!Number.isFinite(ded))ded=0;
+ if(!(rod>0&&gap>=0)){ $('alResult').innerHTML='<div class="status warning">أدخل طول القضيب، وتأكد أن الهدر قيمة موجبة أو اتركه فارغاً.</div>';return}
+ let raw=[];document.querySelectorAll('#alParts .partrow').forEach(r=>{let len=mm(r.querySelector('.a').value),q=Math.floor(+r.querySelector('.q').value),name=r.querySelector('.n').value||'قطعة';if(len>0&&q>0)for(let i=0;i<Math.min(q,1000);i++)raw.push({len:len+ded,name,serial:raw.length+1})});
+ if(!raw.length){$('alResult').innerHTML='<div class="status warning">أدخل أطوال القطع وكمياتها.</div>';return}
+ if(raw.some(p=>p.len+gap>rod)){ $('alResult').innerHTML='<div class="status warning">هناك قطعة أطول من المساحة المتاحة في القضيب بعد احتساب هدر البداية.</div>';return}
+ raw.sort((a,b)=>b.len-a.len);let bins=[];
+ for(const p of raw){let best=-1,bestLeft=Infinity;for(let i=0;i<bins.length;i++){let need=p.len+(bins[i].items.length?gap:0);let left=bins[i].left-need;if(left>=0&&left<bestLeft){best=i;bestLeft=left}}
+  if(best<0){let bin={left:rod-gap,items:[],startWaste:gap};if(p.len<=bin.left){bin.items.push(p);bin.left-=p.len;bins.push(bin)}}
+  else{bins[best].left-=p.len+gap;bins[best].items.push(p)}
+ }
+ let totalRemain=bins.reduce((s,b)=>s+b.left,0),rows=bins.map((b,i)=>`<div class="rodcard"><h3>القضيب ${i+1}</h3><p>هدر البداية: ${fmt(b.startWaste)} سم</p><table><tr><th>الترتيب</th><th>القطعة</th><th>الطول</th><th>هدر قبلها</th></tr>${b.items.map((p,j)=>`<tr><td>${j+1}</td><td>${esc(p.name)}</td><td>${fmt(p.len)}</td><td>${j===0?'—':fmt(gap)}</td></tr>`).join('')}</table><p>الباقي في نهاية القضيب: <b>${fmt(b.left)} سم</b> (لا يضاف هدر بعد آخر قطعة).</p></div>`).join('');
+ $('alResult').innerHTML=`<div class="grid"><div class="metric">عدد القضبان<b>${bins.length}</b></div><div class="metric">عدد القطع<b>${raw.length}</b></div><div class="metric">إجمالي البواقي<b>${fmt(totalRemain)} سم</b></div></div>${rows}<div class="status warning">تم ترتيب الأطوال المختلفة مع اختيار القضيب ذي الباقي الأقل لكل قطعة. راجع خصومات التجميع والتثبيت قبل التنفيذ.</div>`;
+};
+function snapshot(){return {name:$('projectName').value,date:new Date().toISOString(),mdf:{w:$('mw').value,l:$('ml').value,t:$('mt').value,k:$('mk').value,grain:$('grain').value,parts:[...document.querySelectorAll('#parts .partrow')].map(r=>[r.querySelector('.a').value,r.querySelector('.b').value,r.querySelector('.q').value,r.querySelector('.n').value])},panels:['ptype','pw','pl','front','back','right','left','scount','pwaste'].map(id=>$(id).value),alum:{rod:$('rod').value,waste:$('awaste').value,ded:$('aded').value,parts:[...document.querySelectorAll('#alParts .partrow')].map(r=>[r.querySelector('.a').value,r.querySelector('.q').value,r.querySelector('.n').value])}}}
 $('saveProject').onclick=()=>{let all=JSON.parse(localStorage.getItem('limarProjects')||'[]');all.push(snapshot());localStorage.setItem('limarProjects',JSON.stringify(all));renderProjects();alert('تم حفظ المشروع على هذا الجهاز')};
 function renderProjects(){let all=JSON.parse(localStorage.getItem('limarProjects')||'[]');$('projectList').innerHTML=all.length?'<h3>المشاريع المحفوظة</h3>'+all.map((p,i)=>`<p>${esc(p.name||'مشروع دون اسم')} — ${new Date(p.date).toLocaleDateString('ar')} <button class="btn" onclick="delProject(${i})">حذف</button></p>`).join(''):'<p class="hint">لا توجد مشاريع محفوظة بعد.</p>'}
 window.delProject=i=>{let a=JSON.parse(localStorage.getItem('limarProjects')||'[]');a.splice(i,1);localStorage.setItem('limarProjects',JSON.stringify(a));renderProjects()};
